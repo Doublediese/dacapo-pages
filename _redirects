@@ -1,0 +1,7 @@
+# Cloudflare Pages (demo.leggio.music). Ignoré par GitHub Pages.
+# Répare les liens fabriqués avant le 26 novembre 2026 par l'ancien code des vues diffusion,
+# qui collait « concert.html » ou « programmateur.html » à « diffusion » quand l'adresse n'avait pas de .html.
+/:demo/diffusionconcert.html /:demo/concert.html 301
+/:demo/diffusionconcert /:demo/concert.html 301
+/:demo/diffusionprogrammateur.html /:demo/programmateur.html 301
+/:demo/diffusionprogrammateur /:demo/programmateur.html 301
