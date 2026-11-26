@@ -88,7 +88,7 @@
 
   // ---------- Écrans ----------
   const onglets = [["soir", "Ce soir"], ["public", "Public"], ["parcours", "Parcours"], ["equipe", "Équipe"]];
-  const entete = () => `<div class="entete">${DC.contenu.logo ? `<img class="logo-orchestre" src="assets/${esc(DC.contenu.logo)}" alt="${esc(DC.contenu.orchestre)}">` : ""}<span style="text-align:right"><strong>Espace de l'orchestre</strong><br>Da Capo</span></div>
+  const entete = () => `<div class="entete">${DC.contenu.logo ? `<img class="logo-orchestre" src="assets/${esc(DC.contenu.logo)}" alt="${esc(DC.contenu.orchestre)}">` : ""}<span style="text-align:right"><strong>Espace de l'orchestre</strong><br>Leggio</span></div>
     <nav class="fil" aria-label="Rubriques">${onglets.map(([k, l]) => `<button data-onglet="${k}" ${onglet === k ? 'aria-current="page"' : ""}>${l}</button>`).join("")}</nav>`;
 
   const statutHtml = () => ({
@@ -212,7 +212,7 @@
       <button class="bouton trait" style="margin-top:10px" data-action="inviter">Inviter une personne</button>
       <h2>Codes de la soirée</h2>
       <p class="petit">Un code par personne. Il ouvre la Régie de ce concert jusqu'au ${fmt(valide)}, 6 h.</p>
-      ${codes.map((c, i) => `<div class="bloc" style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><p style="margin:0;font-family:var(--sans);font-size:26px;letter-spacing:.12em;color:var(--fort)">${c.code}</p><p class="petit" style="margin:0">${esc(c.pour)}</p></div><div style="display:grid;gap:6px"><a class="bouton discret" style="min-height:40px" href="sms:?&body=${encodeURIComponent(`Votre code Régie Da Capo pour le concert du 14 novembre : ${c.code}`)}">Envoyer par SMS</a><button class="bouton discret" style="min-height:40px" data-revoquer="${i}">Révoquer</button></div></div>`).join("")}
+      ${codes.map((c, i) => `<div class="bloc" style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><p style="margin:0;font-family:var(--sans);font-size:26px;letter-spacing:.12em;color:var(--fort)">${c.code}</p><p class="petit" style="margin:0">${esc(c.pour)}</p></div><div style="display:grid;gap:6px"><a class="bouton discret" style="min-height:40px" href="sms:?&body=${encodeURIComponent(`Votre code Régie Leggio pour le concert du 14 novembre : ${c.code}`)}">Envoyer par SMS</a><button class="bouton discret" style="min-height:40px" data-revoquer="${i}">Révoquer</button></div></div>`).join("")}
       <div class="choix" style="margin-top:12px"><button data-code="Régie du soir">Code pour la Régie</button><button data-code="Photographe">Code pour le photographe</button></div>`;
   }
 
@@ -250,7 +250,7 @@
     document.body.className = (onglet === "soir" ? "mode-salle" : "mode-jour") + " espace";
     const actif = document.activeElement && document.activeElement.id;
     const contenu = { soir: ongletSoir, public: ongletPublic, parcours: ongletParcours, equipe: ongletEquipe }[onglet]();
-    app.innerHTML = `<div class="colonne">${entete()}${contenu}<footer class="pied"><img src="assets/logo-dd.png" alt=""><span>Da Capo. Démonstration réalisée par Double Dièse, sans lien officiel avec l'orchestre.</span></footer></div>${apercu ? apercuHtml() : ""}`;
+    app.innerHTML = `<div class="colonne">${entete()}${contenu}<footer class="pied"><img src="assets/logo-dd.png" alt=""><span>Leggio. Démonstration réalisée par Double Dièse, sans lien officiel avec l'orchestre.</span></footer></div>${apercu ? apercuHtml() : ""}`;
     if (actif && document.getElementById(actif)) document.getElementById(actif).focus();
   }
 

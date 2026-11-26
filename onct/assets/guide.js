@@ -136,7 +136,7 @@
 
   const partenaires = () => `<div class="bloc"><p class="petit" style="margin:0 0 6px">${esc(C.partenaires.soutien)}</p><p class="petit" style="margin:0 0 6px">${esc(C.partenaires.media)}</p><p class="petit" style="margin:0">${esc(C.partenaires.radio)}</p></div>`;
 
-  const pied = () => `<footer class="pied"><img src="assets/logo-dd.png" alt=""><span>Da Capo, guide d'écoute. Démonstration réalisée par Double Dièse, sans lien officiel avec l'orchestre.</span></footer>`;
+  const pied = () => `<footer class="pied"><img src="assets/logo-dd.png" alt=""><span>Leggio, guide d'écoute. Démonstration réalisée par Double Dièse, sans lien officiel avec l'orchestre.</span></footer>`;
 
   // ---------- Écrans ----------
   function ecranSaison() {
@@ -317,7 +317,7 @@
 
   function agenda() {
     const c = C.concert, z = (iso) => new Date(iso).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
-    const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Double Diese//Da Capo//FR", "BEGIN:VEVENT", "UID:dacapo-onct-20261114@double-diese.fr", "DTSTAMP:" + z(new Date().toISOString()),
+    const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Double Diese//Leggio//FR", "BEGIN:VEVENT", "UID:dacapo-onct-20261114@double-diese.fr", "DTSTAMP:" + z(new Date().toISOString()),
       "DTSTART:" + z(c.debutIso), "DTEND:" + z(c.finIso), "SUMMARY:" + c.titre + " (ONCT)", "LOCATION:" + c.lieu, "DESCRIPTION:Votre guide d'écoute : " + location.origin + location.pathname, "END:VEVENT", "END:VCALENDAR"].join("\r\n");
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" })); a.download = "concert-14-novembre.ics";
