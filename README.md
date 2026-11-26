@@ -22,3 +22,7 @@ Trois vues d'un même jeu de contenus, pour la diffusion d'un ensemble en tourn�
 - `sportelle/concert.html` : la page spectateur de Cantus Missae, en français, anglais ou allemand.
 
 Programmes, équipe et presse : brochure de diffusion 2026 de La Sportelle. Programmateurs, structures et statistiques : fictifs.
+
+## Démo Leggio Tour pour Jodyline Gallavardin, pianiste (`gallavardin/`)
+
+Même mécanique que `akilone/`, transposée pour une soliste qui pilote seule sa diffusion (une seule personne, pas de sélecteur d'équipe ni de colonne « suivi par »). Habillage Leggio Tour (vert bleuté). Neuf programmes tirés de sources publiques (site de l'artiste, Scala Music, festivals) ; page spectateur : Nuit Blanche. Programmateurs, structures et statistiques fictifs. Stockage et canal séparés (préfixe `jg-`).
