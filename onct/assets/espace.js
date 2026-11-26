@@ -27,13 +27,13 @@
   const tousAvis = () => (exemples ? EXEMPLES : []).concat(etat.avis);
 
   // ---------- Parcours guidé ----------
-  const ROLES = { resp: "Responsable", billet: "Billetterie", comm: "Communication", regie: "Régie du soir", photo: "Photographe", auto: "Automatique" };
+  const ROLES = { resp: "Responsable", billet: "Billetterie", comm: "Communication", regie: "Régie du soir", photo: "Photographe", mece: "Mécénat", auto: "Automatique" };
   const CONCERT = new Date(C.concert.dateIso + "T12:00:00");
   const PHASES = [
     ["Une fois par saison", -60, [
       ["identite", "Identité de l'orchestre : nom, couleurs, logo", "resp"],
       ["equipe", "Équipe : inviter chaque personne et lui donner son rôle", "resp"],
-      ["partenaires", "Partenaires et mécènes : logos, mentions, mot audio du mécène", "comm"],
+      ["partenaires", "Partenaires et mécènes : logos, mentions, mot audio du mécène", "mece"],
       ["rgpd", "Textes de consentement et page données personnelles", "resp"],
       ["billetterie", "Lien et QR code du guide dans l'email de confirmation", "billet"],
       ["supports", "Affiche d'accueil et feuillet de salle imprimés", "comm"],
@@ -49,8 +49,14 @@
       ["prochain", "Annonce du prochain concert", "comm"],
     ]],
     ["J-7", -7, [["anterieurs", "Envoyer le guide aux spectateurs qui ont acheté avant son ouverture", "billet", "rappel"]]],
-    ["J-3", -3, [["rappel", "Rappel pratique aux acheteurs : lieu, heure, lien du guide", "billet", "rappel"]]],
-    ["J-1", -1, [["bis", "Demander au soliste et au chef les bis prévus", "regie"]]],
+    ["J-3", -3, [
+      ["rappel", "Rappel pratique aux acheteurs : lieu, heure, lien du guide", "billet", "rappel"],
+      ["relecture", "Relire le guide sur un téléphone", "resp"],
+    ]],
+    ["J-1", -1, [
+      ["bis", "Demander au soliste et au chef les bis prévus", "regie"],
+      ["entrainement", "Entraîner le bénévole de Régie sur le concert d'entraînement", "resp"],
+    ]],
     ["Le jour du concert", 0, [
       ["reseau", "Vérifier le réseau dans la salle", "regie"],
       ["code", "Confier la Régie : générer le code du soir", "resp", "equipe"],
@@ -59,15 +65,14 @@
       ["bascules", "Portes, début, entracte, reprise, fin : depuis la Régie", "regie", "soir"],
       ["photos", "Publier quatre à six photos de la soirée", "photo", "soir"],
     ]],
-    ["Le lendemain", 1, [
+    ["Après le concert", 1, [
       ["moderation", "Relire les mots du public", "comm", "public"],
-      ["lendemain", "Envoyer l'email du lendemain", "comm", "lendemain"],
-      ["nuage", "Publier le nuage de mots sur les réseaux", "comm", "public"],
+      ["lendemain", "Envoyer l'email d'après", "comm", "lendemain"],
       ["export", "Exporter les nouveaux contacts vers votre fichier", "billet", "public"],
     ]],
     ["J+7", 7, [
       ["bilan", "Bilan du concert", "resp", "bilan"],
-      ["mecene", "Rapport de visibilité au mécène", "comm"],
+      ["mecene", "Rapport de visibilité au mécène", "mece"],
     ]],
     ["J+30", 30, [["fermeture", "Le mot du public se ferme, le guide reste lisible", "auto"]]],
   ];
@@ -156,13 +161,13 @@
       ${freqs.length ? DC.nuageHtml(freqs) : `<p class="doux">Les mots arrivent ici dès que les spectateurs répondent, à la fin du concert.</p>`}
       <button class="bouton discret" data-action="nuage-image" ${freqs.length ? "" : "disabled"}>Télécharger le nuage pour les réseaux</button>
       <h2>Relire avant l'envoi</h2>
-      <p class="petit">Un mot retiré ici disparaît du nuage public et de l'email du lendemain. Vous continuez de le voir.</p>
+      <p class="petit">Un mot retiré ici disparaît du nuage public et de l'email d'après. Vous continuez de le voir.</p>
       <div class="choix" style="margin-top:10px">${motsDistincts.map((m) => `<button data-masque="${esc(m)}" aria-pressed="${etat.masques.includes(m)}">${etat.masques.includes(m) ? "Retiré : " : ""}${esc(m)}</button>`).join("") || '<span class="doux">Aucun mot pour l\'instant.</span>'}</div>
       <h2>Reviendraient-ils ?</h2>
       ${[["oui", "Oui"], ["peut-etre", "Peut-être"], ["non", "Non"]].map(([k, l]) => `<div class="sans" style="margin:8px 0"><div style="display:flex;justify-content:space-between;font-size:15px"><span>${l}</span><span class="doux">${Math.round((rep[k] / totalRep) * 100)} %</span></div><div style="height:4px;background:var(--ligne)"><div style="height:4px;width:${(rep[k] / totalRep) * 100}%;background:var(--accent)"></div></div></div>`).join("")}
       <h2>Derniers avis</h2>
       ${avis.filter((a) => a.moment || !a.exemple).slice(-6).reverse().map((a) => `<div style="border-top:1px solid var(--ligne);padding:12px 0"><p style="margin:0;font-style:italic;font-size:20px;color:var(--fort)">${esc(a.mot || "…")}</p>${a.moment ? `<p style="margin:2px 0 0">${esc(a.moment)}</p>` : ""}<p class="petit" style="margin:4px 0 0">${a.exemple ? "Exemple" : "Ce soir"}${a.venue === "invite" ? ", venu invité" : ""}${a.contact ? ", a laissé son email" : ""}</p></div>`).join("")}
-      <h2>Le lendemain</h2>
+      <h2>Après le concert</h2>
       <div class="rangee"><button class="bouton trait" data-apercu="lendemain">Aperçu de l'email</button><button class="bouton trait" data-action="export">Exporter les avis</button></div>
       <h2>Sur la saison</h2>
       <p class="petit">Chiffres d'exemple : ils se calculent seuls, concert après concert.</p>
@@ -193,7 +198,7 @@
       <p class="accroche">${jours > 1 ? `J-${jours}.` : jours === 1 ? "Demain." : jours === 0 ? "C'est ce soir." : `J+${-jours}.`} ${faitsN} tâche${faitsN > 1 ? "s" : ""} sur ${total} faite${faitsN > 1 ? "s" : ""}${retard ? `, <span style="color:var(--brique)">${retard} en retard</span>` : ""}.</p>
       <div style="height:4px;background:var(--ligne);margin:4px 0 16px"><div style="height:4px;width:${total ? (faitsN / total) * 100 : 0}%;background:var(--accent)"></div></div>
       <p class="petit" style="margin-bottom:8px">Chacun ne voit que ses tâches. Dans un petit festival, une seule personne a tous les rôles.</p>
-      <div class="choix">${[["tous", "Tous les rôles"], ["resp", "Responsable"], ["billet", "Billetterie"], ["comm", "Communication"], ["regie", "Régie"], ["photo", "Photographe"]].map(([k, l]) => `<button data-role="${k}" aria-pressed="${role === k}">${l}</button>`).join("")}</div>
+      <div class="choix">${[["tous", "Tous les rôles"], ["resp", "Responsable"], ["billet", "Billetterie"], ["comm", "Communication"], ["mece", "Mécénat"], ["regie", "Régie"], ["photo", "Photographe"]].map(([k, l]) => `<button data-role="${k}" aria-pressed="${role === k}">${l}</button>`).join("")}</div>
       ${phases}`;
   }
 
@@ -202,7 +207,7 @@
     return `<h1>Équipe</h1>
       <p class="accroche">Le responsable du compte se connecte avec son email. Pour la soirée, il confie la Régie avec un code à six chiffres, valable pour ce seul concert.</p>
       <h2>Les rôles</h2>
-      ${[["Responsable du compte", "Vous", "Paramétrage, validation des contenus, bilans"], ["Billetterie et relations avec le public", "À inviter", "Emails aux acheteurs, accueil, contacts"], ["Communication", "À inviter", "Partenaires, réseaux, email du lendemain"], ["Régie du soir", "Par code", "Bascules, bis, message à la salle"], ["Photographe", "Par code", "Photos de la soirée"]]
+      ${[["Responsable du compte", "Vous", "Paramétrage, validation des contenus, bilans"], ["Billetterie et relations avec le public", "À inviter", "Emails aux acheteurs, accueil, contacts"], ["Communication", "À inviter", "Réseaux, email d'après"], ["Mécénat", "À inviter", "Partenaires et mécènes, rapport de visibilité"], ["Régie du soir", "Par code", "Bascules, bis, message à la salle"], ["Photographe", "Par code", "Photos de la soirée"]]
         .map(([r, qui, quoi]) => `<div style="border-top:1px solid var(--ligne);padding:12px 0;display:flex;justify-content:space-between;gap:12px"><div><p style="margin:0;color:var(--fort)">${r}</p><p class="petit" style="margin:2px 0 0">${quoi}</p></div><p class="petit" style="margin:2px 0 0;white-space:nowrap">${qui}</p></div>`).join("")}
       <button class="bouton trait" style="margin-top:10px" data-action="inviter">Inviter une personne</button>
       <h2>Codes de la soirée</h2>
@@ -221,12 +226,12 @@
         <p>Votre guide d'écoute est prêt : la parole des interprètes, les clés de chaque œuvre, un épisode de huit minutes à écouter quand vous voulez d'ici le concert.</p>
         <div class="qr">${DC.qrSvg(lien, 140)}</div><p><a href="${esc(lien)}">Ouvrir mon guide</a></p>
         <p style="font-size:13px;color:#545a66">Vous venez accompagné ? Transférez-leur cet email : le guide est pour eux aussi.</p></div></div>`,
-      lendemain: `<div class="email"><div class="tete">De : Orchestre national du Capitole<br>Objet : Hier soir, en un mot</div><div class="corps">${DC.contenu.logo ? `<img src="assets/${esc(DC.contenu.logo)}" alt="" style="height:44px;display:block;margin:0 0 14px">` : ""}
+      lendemain: `<div class="email"><div class="tete">De : Orchestre national du Capitole<br>Objet : Votre soirée, en un mot</div><div class="corps">${DC.contenu.logo ? `<img src="assets/${esc(DC.contenu.logo)}" alt="" style="height:44px;display:block;margin:0 0 14px">` : ""}
         <h3>Merci pour cette soirée</h3><p>Nous avons demandé au public de résumer la soirée en un mot. Voici ceux qui sont revenus le plus souvent.</p>
         <div style="background:#f3f1ec;border-radius:3px">${nuage || '<p style="padding:14px;margin:0">Le nuage de mots s\'affiche ici.</p>'}</div>
-        ${etat.bis ? `<p>Le bis d'hier soir : ${esc(etat.bis)}.</p>` : ""}
+        ${etat.bis ? `<p>Le bis de la soirée : ${esc(etat.bis)}.</p>` : ""}
         ${etat.photos.length ? `<div class="photos">${etat.photos.slice(0, 4).map((u) => `<img src="${esc(u)}" alt="">`).join("")}</div>` : ""}
-        <p>Vous n'avez pas eu le temps de laisser un mot hier soir ? <a href="${esc(lien)}">Donner mon avis</a></p>
+        <p>Vous n'avez pas eu le temps de laisser un mot le soir du concert ? <a href="${esc(lien)}">Donner mon avis</a></p>
         <p>Prochain concert de votre saison : ${esc(C.prochain.date)}, ${esc(C.prochain.titre)}, avec ${esc(C.prochain.oeuvre)}.</p></div></div>`,
       intro: `<div class="bloc plein"><p style="margin:0">« Bonsoir. Ce soir, le guide de votre téléphone vous accompagne. Il va passer au noir quand le chef entrera : c'est le moment de le ranger. À l'entracte, il vous présente la seconde partie. Et à la fin du concert, vous pourrez nous dire, en un mot, ce que vous avez ressenti. »</p></div><p class="petit">Texte proposé, à adapter. Lu en trente secondes.</p>`,
       bilan: `<div class="bloc"><h3>Bilan du concert du 14 novembre</h3><p class="petit" style="margin:2px 0 14px">Généré automatiquement à J+7 (exemple)</p>
@@ -234,7 +239,7 @@
           .map(([l, v]) => `<div class="sans" style="display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--ligne);font-size:15px"><span>${l}</span><strong style="color:var(--fort)">${v}</strong></div>`).join("")}
         <p style="margin-top:14px">À joindre à vos comptes rendus pour la DRAC, la Ville et vos mécènes.</p></div>`,
     };
-    const titres = { rappel: "Email de rappel, J-3", lendemain: "Email du lendemain", intro: "Mot d'accueil", bilan: "Bilan du concert" };
+    const titres = { rappel: "Email de rappel, J-3", lendemain: "Email d'après", intro: "Mot d'accueil", bilan: "Bilan du concert" };
     return `<div role="dialog" aria-label="${titres[apercu]}" style="position:fixed;inset:0;z-index:60;background:var(--fond);overflow:auto"><div class="colonne" style="padding-bottom:40px">
       <div class="entete"><strong>${titres[apercu]}</strong><button data-action="fermer" class="sans" style="background:none;border:0;min-height:40px;cursor:pointer;color:var(--accent)">Fermer</button></div>
       ${pages[apercu]}<p class="petit">Aperçu. L'envoi passe par l'outil d'emailing de l'orchestre.</p></div></div>`;
