@@ -94,7 +94,7 @@
   }
 
   const lienPour = (p, c, sm) => {
-    const base = location.href.replace(/diffusion\.html.*$/, "").replace(/[?#].*$/, "");
+    const base = new URL(".", location.href).href;
     const q = new URLSearchParams({ r: p.cle });
     if (c) { q.set("c", c.id); q.set("p", c.programmes.join(",")); q.set("l", c.lang === "de" ? "en" : c.lang); }
     if (sm) q.set("sm", DC.surMesure.encoder(sm));
@@ -250,7 +250,7 @@
   // --- Programmes ---
   function vueProgrammes() {
     const cles = new Set(progsVisibles().map((p) => p.cle));
-    const base = location.href.replace(/diffusion\.html.*$/, "");
+    const base = new URL(".", location.href).href;
     return `
       <header class="entete"><div><h1>Programmes</h1><p class="note">Les contenus sont saisis une fois et servent partout : page programmateur, page spectateur, guide des festivals qui vous accueillent (Leggio Saison).</p></div><div class="entete-actions"><button class="bouton" data-composer="">Composer un programme sur mesure</button><button class="bouton discret" data-modifier>Ajouter un programme ${v2}</button></div></header>
       ${S.surMesure.length ? `<section class="carte-bloc"><h2>Programmes sur mesure</h2><p class="note">Composés pour une soirée et un programmateur, à partir des œuvres du répertoire.</p><ul class="liste-sm">${S.surMesure.map((s) => { const p = DC.programmateur(s.pour); return `<li><div><strong>${esc(s.titre)}</strong><span class="sous">Pour ${esc(p.nom)}, ${esc(p.structure)} · ${s.oeuvres.length} œuvres · ${DC.surMesure.duree(DC.surMesure.minutes(s.oeuvres))}</span></div><button class="bouton petit discret" data-sm-lien="${s.id}">Son lien</button></li>`; }).join("")}</ul></section>` : ""}
@@ -314,7 +314,7 @@
     voile(`<p class="surtitre">Lien personnel</p><h2>${esc(p.nom)}</h2><p class="note">${esc(p.structure)}</p><div class="qr-grand">${DC.qrSvg(l, 260)}</div><p class="petit-lien">${esc(l)}</p><p class="essai-actions"><a class="bouton" href="${esc(l)}" target="_blank" rel="noopener">Ouvrir</a><button class="bouton discret" data-copier="${esc(l)}">Copier</button></p>`);
   }
   function qrConcert() {
-    const l = location.href.replace(/diffusion\.html.*$/, "") + "concert.html";
+    const l = new URL(".", location.href).href + "concert.html";
     voile(`<p class="surtitre">QR code de salle</p><h2>${esc(DC.concert.titre)}</h2><p class="note">Le même code sert dans toutes les salles de la tournée : à imprimer sur le programme papier ou à projeter avant le concert.</p><div class="qr-grand">${DC.qrSvg(l, 260)}</div><p class="essai-actions"><a class="bouton" href="${esc(l)}" target="_blank" rel="noopener">Ouvrir la page spectateur</a></p>`);
   }
   function relance(cle) {

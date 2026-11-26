@@ -13,7 +13,7 @@
 
   const canal = DC.canal(session, (ev) => { etat = DC.appliquer(etat, ev); rendre(); }, (s) => { statut = s; rendre(); });
   const app = document.getElementById("app");
-  const urlGuide = () => location.origin + location.pathname.replace(/espace\.html$/, "") + "?s=" + session + (DC.RELAIS !== "https://ntfy.sh" ? "&relais=" + encodeURIComponent(DC.RELAIS) : "");
+  const urlGuide = () => location.origin + location.pathname.replace(/[^/]*$/, "") + "?s=" + session + (DC.RELAIS !== "https://ntfy.sh" ? "&relais=" + encodeURIComponent(DC.RELAIS) : "");
 
   function envoyer(ev, ok) {
     const fait = () => { if (ok) DC.toast(ok); };
